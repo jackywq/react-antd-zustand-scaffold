@@ -11,7 +11,7 @@ UI 组件库：Ant Design（提供丰富、美观的组件 ）
 网络请求：Axios（封装于 api/axiosInstance.ts，处理接口请求 ）
 
 ### 三、项目结构
-plaintext
+```plaintext
 src
 ├── api               # 接口请求封装（axios 实例、接口定义）
 │   └── axiosInstance.ts
@@ -32,7 +32,7 @@ src
 │   └── index.css
 ├── App.tsx           # 根组件（路由、布局集成 ）
 └── main.tsx          # 项目入口（渲染根组件、初始化配置 ）
-
+```
 ### 四、快速开始
 环境准备
 确保已安装 Node.js（建议 v16+ 版本 ）。
@@ -54,7 +54,7 @@ npm run dev
 yarn dev
 ```
 
-启动后，浏览器访问 http://localhost:3000 即可查看运行效果，Vite 会自动热更新。
+启动后，浏览器访问 http://localhost:3000 `即可查看运行效果，Vite` 会自动热更新。
 
 ##### 步骤 4：构建生产环境
 ```bash
@@ -71,7 +71,7 @@ yarn build
 `layouts/MainLayout.tsx`：包含侧边栏、头部的主布局，用于登录后页面（如仪表盘、用户管理 ）。
 路由配置在 `App.tsx` 中，通过 `React Router` 管理页面跳转。
 ##### 2. 状态管理（Zustand）
-`stores/authStore.ts`：管理用户登录状态、 token 等认证相关数据，提供登录、退出等操作方法。
+`stores/authStore.ts`：管理用户登录状态、 `token` 等认证相关数据，提供登录、退出等操作方法。
 `stores/userStore.ts`：维护用户信息（如个人资料 ）、用户列表等数据及操作逻辑。
 使用示例（在组件中）：
 
@@ -88,7 +88,7 @@ const LoginPage = () => {
 `pages/UserManagement.tsx`：展示用户列表，可结合 `userStore` 实现增删改查（需对接实际接口 ）。
 `pages/Dashboard.tsx`：作为登录后首页，可展示统计数据、快捷入口等。
 ##### 4. 接口请求（api/axiosInstance.ts）
-封装 `Axios` 实例，统一处理请求拦截（如添加 token ）、响应拦截（错误处理 ），在页面 / 组件中可直接导入使用：
+封装 `Axios` 实例，统一处理请求拦截（如添加 `token` ）、响应拦截（错误处理 ），在页面 / 组件中可直接导入使用：
 
 ```tsx
 import axiosInstance from '@/api/axiosInstance';
@@ -101,8 +101,8 @@ const fetchUserList = async () => {
 
 ### 六、自定义与扩展
 ##### 1. 新增页面 / 路由
-在 pages 目录新建组件文件（如 NewPage.tsx ）。
-在 App.tsx 中配置路由：
+在 `pages` 目录新建组件文件（如 `NewPage.tsx` ）。
+在 `App.tsx` 中配置路由：
 
 ```tsx
 import { Routes, Route } from 'react-router-dom';
@@ -120,6 +120,6 @@ import NewPage from '@/pages/NewPage';
 单个组件样式可通过 `Ant Design` 组件的 `style` 属性或 `CSS Modules` 自定义。
 
 #### 七、注意事项
-开发前需根据实际后端接口，修改 `api/axiosInstance.ts` 中的基础路径、请求拦截逻辑（如 token 携带 ）。
-若涉及权限控制（如路由守卫 ），可在 layouts 或路由配置中扩展逻辑，结合 `authStore` 的登录状态判断。
+开发前需根据实际后端接口，修改 `api/axiosInstance.ts` 中的基础路径、请求拦截逻辑（如 `token` 携带 ）。
+若涉及权限控制（如路由守卫 ），可在 `layouts` 或路由配置中扩展逻辑，结合 `authStore` 的登录状态判断。
 生产环境部署时，需配置服务器反向代理（若有跨域 ），或调整 `axiosInstance` 的基础路径。
